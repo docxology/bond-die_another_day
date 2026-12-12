@@ -54,7 +54,7 @@ force-push or rewrite published history.
 
 1. Read [`architecture.md`](architecture.md) before touching module boundaries;
    read [`testing_philosophy.md`](testing_philosophy.md) before touching tests;
-   read [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) before touching the
+   read [`manuscript/AGENTS.md`](manuscript/AGENTS.md) before touching the
    paper.
 2. Make the change in `src/`, not in `scripts/`.
 3. If a public surface or a config parameter changed, update the affected

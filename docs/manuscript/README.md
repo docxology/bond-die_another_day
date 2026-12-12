@@ -1,10 +1,10 @@
-# manuscript/ — ICARUS paper source
+# Manuscript — ICARUS (Die Another Day, 2002)
 
 The publication source for `die_another_day` (mission codename **ICARUS**,
 *Die Another Day*, 2002). Sections are plain Markdown with mission tokens; the
 tokens are hydrated from code, never typed by hand.
 
-## Files
+## Sections and sidecars
 
 | File | Role |
 | --- | --- |
@@ -40,3 +40,11 @@ Numbers are never typed into prose. A configured input becomes a token in
 `measured_variables`, computed by `mission_results.run_all_concepts` — the same
 call the `MissionProvider` uses. Two tests enforce the loop: every token cited
 here must be generated, and every token generated must be cited.
+
+## Generated output and fixture roles
+
+`output/manuscript/` (when present) is the generated render target: the
+token-hydrated copies written by `scripts/z_generate_manuscript_variables.py`.
+It is git-ignored, regenerable output and never a source copy — edit the
+sections here, not there. This repository carries no `_template_resources/` or
+other fixture manuscript tree.

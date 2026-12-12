@@ -50,7 +50,7 @@ Three support modules complete `src/`:
 
 | Module | Role |
 | --- | --- |
-| `mission_results.py` | The single deterministic runner. Reads `manuscript/config.yaml`, executes all six models once under seed 7, returns a frozen `ConceptResults` — including the positive and negative controls for both identity models. |
+| `mission_results.py` | The single deterministic runner. Reads `docs/manuscript/config.yaml`, executes all six models once under seed 7, returns a frozen `ConceptResults` — including the positive and negative controls for both identity models. |
 | `manuscript_variables.py` | Turns config into input tokens and the runner's record into measured tokens, then substitutes them into the manuscript (strict: an unresolved token fails the run). |
 | `figures/plots.py` | Four byte-reproducible matplotlib figures: orbital pass profile, identity trait drift, immersion curve, DNA mismatch map. |
 
@@ -126,10 +126,11 @@ failure; re-run it with the sandbox disabled.
 
 | Where | What |
 | --- | --- |
+| [`docs/README.md`](docs/README.md) | Documentation index: architecture, agent rules, testing doctrine |
 | [`docs/agent_instructions.md`](docs/agent_instructions.md) | Operating rules and the verification checklist |
 | [`docs/architecture.md`](docs/architecture.md) | Module-by-module map and the frozen protocol contract |
 | [`docs/testing_philosophy.md`](docs/testing_philosophy.md) | No-mock doctrine and the nothing-true-by-construction rule |
-| [`manuscript/README.md`](manuscript/README.md) | The paper source and how tokens are hydrated |
+| [`docs/manuscript/README.md`](docs/manuscript/README.md) | The paper source and how tokens are hydrated |
 | [`AGENTS.md`](AGENTS.md) | Build/test/verify instructions for agents |
 | [`TODO.md`](TODO.md) | Remaining work |
 

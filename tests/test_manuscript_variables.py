@@ -24,7 +24,7 @@ def test_load_default_config() -> None:
 
 def test_load_missing_config_raises() -> None:
     with pytest.raises(FileNotFoundError):
-        mv.load_manuscript_config(ROOT / "manuscript" / "does_not_exist.yaml")
+        mv.load_manuscript_config(ROOT / "docs" / "manuscript" / "does_not_exist.yaml")
 
 
 def test_load_non_mapping_config_raises(tmp_path: Path) -> None:
@@ -94,7 +94,7 @@ def test_live_cross_reference_all_section_tokens_generated() -> None:
     """Every {{TOKEN}} in manuscript/[0-9]*.md must be produced by generate_variables."""
     variables = mv.generate_variables()
     missing: list[str] = []
-    for source in sorted((ROOT / "manuscript").glob("[0-9][0-9]_*.md")):
+    for source in sorted((ROOT / "docs" / "manuscript").glob("[0-9][0-9]_*.md")):
         text = source.read_text(encoding="utf-8")
         for token in _TOKEN_RE.findall(text):
             if token not in variables:
@@ -165,7 +165,7 @@ def test_shift_sigma_token_is_the_probe_magnitude_not_the_threshold() -> None:
     shift = float(variables["ID_REPLACED_SHIFT_SIGMA"])
     assert shift == pytest.approx(mr.REPLACEMENT_SHIFT_FACTOR * threshold)
     assert shift != threshold
-    results_text = (ROOT / "manuscript" / "03_results.md").read_text(encoding="utf-8")
+    results_text = (ROOT / "docs" / "manuscript" / "03_results.md").read_text(encoding="utf-8")
     assert "{{ID_REPLACED_SHIFT_SIGMA}}-sigma shift" in results_text
 
 
@@ -192,7 +192,7 @@ def test_every_configured_input_is_registered_and_cited() -> None:
     registered = {(section, key) for section, key, _, _ in mv.CONFIG_INPUT_TOKENS}
     assert on_disk == registered, f"unregistered: {sorted(on_disk - registered)}; stale: {sorted(registered - on_disk)}"
 
-    setup = (ROOT / "manuscript" / "05_experimental_setup.md").read_text(encoding="utf-8")
+    setup = (ROOT / "docs" / "manuscript" / "05_experimental_setup.md").read_text(encoding="utf-8")
     uncited = [token for _, _, token, _ in mv.CONFIG_INPUT_TOKENS if "{{" + token + "}}" not in setup]
     assert uncited == [], f"configured inputs never listed in §05: {uncited}"
 
@@ -233,7 +233,7 @@ def test_every_generated_token_is_used_by_the_manuscript() -> None:
     """
     variables = mv.generate_variables()
     corpus = "\n".join(
-        source.read_text(encoding="utf-8") for source in sorted((ROOT / "manuscript").glob("[0-9][0-9]_*.md"))
+        source.read_text(encoding="utf-8") for source in sorted((ROOT / "docs" / "manuscript").glob("[0-9][0-9]_*.md"))
     )
     unused = sorted(token for token in variables if "{{" + token + "}}" not in corpus)
     assert unused == [], f"tokens generated but never cited: {unused}"

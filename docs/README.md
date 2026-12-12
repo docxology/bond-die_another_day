@@ -16,8 +16,10 @@ package as it actually is.
 | `README.md` | This file. |
 
 Manuscript-specific rules live one directory over, in
-[`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) and
-[`../manuscript/SYNTAX.md`](../manuscript/SYNTAX.md); root-level orientation is
+[`manuscript/AGENTS.md`](manuscript/AGENTS.md) and
+[`manuscript/SYNTAX.md`](manuscript/SYNTAX.md), with the publication boundary
+recorded in
+[`manuscript/MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md); root-level orientation is
 in [`../README.md`](../README.md) and [`../AGENTS.md`](../AGENTS.md).
 
 ## The package in one paragraph

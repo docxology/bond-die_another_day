@@ -4,7 +4,7 @@ Every ``{{TOKEN}}`` in ``manuscript/[0-9]*.md`` resolves through
 :func:`generate_variables`. Tokens come in two families and neither is ever
 hand-authored in prose:
 
-* **configured inputs** — read straight from ``manuscript/config.yaml``
+* **configured inputs** — read straight from ``docs/manuscript/config.yaml``
   (marker count, genome length, ambient temperature, orbital elements, ...);
 * **measured outputs** — produced by actually running the six concept models
   through :func:`die_another_day.mission_results.run_all_concepts`, the very
@@ -13,7 +13,7 @@ hand-authored in prose:
   number the mission computed, not a transcription of it.
 
 Neither family may read a clock. Every value written under ``output/`` comes
-from ``manuscript/config.yaml``, from the seeded concept run, or from the
+from ``docs/manuscript/config.yaml``, from the seeded concept run, or from the
 interpreter identity (``PYTHON_VERSION``) — so regenerating the tree on one
 interpreter reproduces the previous bytes exactly. A ``GENERATION_TIMESTAMP``
 token used to be hydrated here from ``datetime.now()`` and rendered into §05;
@@ -52,7 +52,7 @@ __all__ = [
 ]
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "manuscript" / "config.yaml"
+DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs" / "manuscript" / "config.yaml"
 
 _TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 
@@ -73,8 +73,8 @@ CONCEPT_NAMES = (
 #: is what makes §05's "every configured input" billing checkable rather than
 #: aspirational. ``test_every_configured_input_is_registered_and_cited`` asserts
 #: (a) the set of ``(section, key)`` pairs here is exactly the set present in
-#: ``manuscript/config.yaml``, and (b) every token here is cited in
-#: ``manuscript/05_experimental_setup.md``. Adding a config key without adding a
+#: ``docs/manuscript/config.yaml``, and (b) every token here is cited in
+#: ``docs/manuscript/05_experimental_setup.md``. Adding a config key without adding a
 #: row, or adding a row without citing it, fails that test.
 CONFIG_INPUT_TOKENS: tuple[tuple[str, str, str, Any], ...] = (
     ("identity", "num_biomarkers", "NUM_BIOMARKERS", 6),
@@ -213,7 +213,7 @@ def measured_variables(results: ConceptResults) -> dict[str, str]:
 
 
 def load_manuscript_config(config_path: str | Path | None = None) -> dict[str, Any]:
-    """Load and validate ``manuscript/config.yaml`` (or an explicit path)."""
+    """Load and validate ``docs/manuscript/config.yaml`` (or an explicit path)."""
     path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     if not path.is_file():
         raise FileNotFoundError(f"manuscript config not found: {path}")
@@ -233,7 +233,7 @@ def generate_variables(
     """Compute the ``{{TOKEN}}`` → value mapping for the manuscript.
 
     Args:
-        config_path: Override for ``manuscript/config.yaml``.
+        config_path: Override for ``docs/manuscript/config.yaml``.
         require_outputs: When True (default), verify the ``concepts`` block is
             present and non-empty — the strict-mode gate.
         include_measured: When True (default), actually run the six concept
@@ -287,7 +287,7 @@ def resolve_manuscript_tree(
 
     Returns the output directory and the sorted list of resolved file names.
     """
-    manuscript_dir = Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "manuscript"
+    manuscript_dir = Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "docs" / "manuscript"
     output_dir = Path(output_dir) if output_dir is not None else PACKAGE_ROOT / "output" / "manuscript"
     resolved: list[str] = []
     for source in sorted(manuscript_dir.glob("[0-9][0-9]_*.md")):

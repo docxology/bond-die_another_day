@@ -118,7 +118,7 @@ returns infeasible with zero power rather than raising.
 
 | Module | Responsibility |
 | --- | --- |
-| `mission_results.py` | The single deterministic runner. Reads the `concepts:` block of `manuscript/config.yaml`, runs all six models once under seed 7 (the module constant `MISSION_SEED`; the config carries no seed key of its own), returns a frozen `ConceptResults`. Owns the positive/negative control construction (`replacement_probe`, `genuine_probe`) and every parameter default. `ConceptResults` also carries the probe z-vectors and the reads that were scored, so figures plot the run rather than rebuilding it. |
+| `mission_results.py` | The single deterministic runner. Reads the `concepts:` block of `docs/manuscript/config.yaml`, runs all six models once under seed 7 (the module constant `MISSION_SEED`; the config carries no seed key of its own), returns a frozen `ConceptResults`. Owns the positive/negative control construction (`replacement_probe`, `genuine_probe`) and every parameter default. `ConceptResults` also carries the probe z-vectors and the reads that were scored, so figures plot the run rather than rebuilding it. |
 | `manuscript_variables.py` | `load_manuscript_config`, `generate_variables` (configured-input tokens, declared once in `CONFIG_INPUT_TOKENS`), `measured_variables` (measured-output tokens, read off `ConceptResults`), `resolve_manuscript_tree` (strict token substitution into `output/manuscript/`). |
 | `figures/plots.py` | Four deterministic renderers: pass profile, identity drift, hypothermia curve, sequence mismatch map. `_save` suppresses PNG `Date` metadata so output is byte-reproducible — which is what lets `test_scripts_smoke` compare published PNGs byte-for-byte against a render of the runner's own arrays. |
 

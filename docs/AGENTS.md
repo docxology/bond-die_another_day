@@ -10,7 +10,7 @@ package may be changed, not a suggestion.
 | edit anything | [`agent_instructions.md`](agent_instructions.md) |
 | move logic between `scripts/`, `src/`, and `mission.py` | [`architecture.md`](architecture.md) |
 | add or change a test | [`testing_philosophy.md`](testing_philosophy.md) |
-| touch the paper or a token | [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) |
+| touch the paper or a token | [`manuscript/AGENTS.md`](manuscript/AGENTS.md) |
 
 ## Non-negotiables, in one screen
 
