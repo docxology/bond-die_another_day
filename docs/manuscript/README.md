@@ -4,7 +4,7 @@ The publication source for `die_another_day` (mission codename **ICARUS**,
 *Die Another Day*, 2002). Sections are plain Markdown with mission tokens; the
 tokens are hydrated from code, never typed by hand.
 
-## Sections and sidecars
+## Sections
 
 | File | Role |
 | --- | --- |
@@ -23,7 +23,12 @@ tokens are hydrated from code, never typed by hand.
 | `SYNTAX.md` | The token and figure-reference conventions used in these sections. |
 | `AGENTS.md` | Rules for agents editing this directory. |
 
-## Rendering
+The numbered sections are the first nine rows; the remaining rows are sidecars
+and are not part of the rendering order.
+
+## Render
+
+Prerequisites: Python 3.11+ with `uv`; Pandoc 3.x and XeLaTeX for the PDF.
 
 ```bash
 uv run python scripts/generate_figures.py                   # output/figures/*.png
@@ -32,6 +37,9 @@ uv run python scripts/z_generate_manuscript_variables.py    # output/manuscript/
 
 The second command is strict: any unresolved token fails the run rather than
 rendering literal braces. `--allow-draft` relaxes it for intentional drafts.
+It writes `output/data/manuscript_variables.json` and the token-resolved
+sections to `output/manuscript/`; figures go to `output/figures/`. Build the
+PDF from `output/manuscript/` with Pandoc.
 
 ## The one rule
 
