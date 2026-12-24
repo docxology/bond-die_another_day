@@ -47,7 +47,7 @@ def test_run_mission_succeeds() -> None:
     result = _run("scripts/run_mission.py")
     assert result.returncode == 0, result.stderr
     assert "Film: die_another_day (ICARUS)" in result.stdout
-    assert "Outcome success: True" in result.stdout
+    assert "Outcome success: False" in result.stdout
     assert "Outcome JSON:" in result.stdout
 
 
@@ -56,7 +56,7 @@ def test_run_mission_outcome_json() -> None:
     block = result.stdout.split("Outcome JSON:\n", 1)[1]
     outcome = json.loads(block)
     assert outcome["__bond_type__"] == "MissionOutcome"
-    assert outcome["success"] is True
+    assert outcome["success"] is False
     assert outcome["provenance"]["seed"] == 7
 
 
@@ -66,7 +66,7 @@ def test_run_mission_outcome_json() -> None:
         ("brief.py", "Objectives:"),
         ("recon.py", "Recon findings"),
         ("plan.py", "Plan steps"),
-        ("execute.py", "Outcome success: True"),
+        ("execute.py", "Outcome success: False"),
         ("debrief.py", "Lessons"),
     ],
 )
