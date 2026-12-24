@@ -54,6 +54,17 @@ _PACKAGE_VERSION = "0.1.0"
 _FILM = "die_another_day"
 _CODENAME = "ICARUS"
 
+#: Canonical concept steps, in execution order.
+_CONCEPT_STEPS = (
+    "identity",
+    "sequence",
+    "ice_ops",
+    "hypothermia",
+    "structure",
+    "orbital",
+)
+_VERIFY_STEP = "verify"
+
 
 class MissionProvider:  # noqa: N801 — class name is fixed by the discovery contract
     """Deterministic ICARUS mission provider implementing the BOND-API protocol.
@@ -126,18 +137,31 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
                 Step(name="hypothermia", action="plan_rescue", params={"objective": brief.objectives[1]}),
                 Step(name="structure", action="assess_integrity", params={"objective": brief.objectives[1]}),
                 Step(name="orbital", action="target_orbit", params={"objective": brief.objectives[2]}),
-                Step(name="verify", action="compile_outcome", params={"success": True}),
+                Step(name=_VERIFY_STEP, action="compile_outcome"),
             )
         )
 
     def execute(self, plan: MissionPlan) -> MissionOutcome:
         """Run the plan against the deterministic domain core and report results.
 
-        All six concept models run through
+        The plan is validated against the canonical six concept steps plus the
+        optional ``verify`` step; an empty, unknown, or incomplete plan raises
+        :class:`ValueError` rather than silently running concepts it did not
+        name. All six concept models then run through
         :func:`die_another_day.mission_results.run_all_concepts`, the same
         entry point the manuscript variables use, so the outcome reported here
         and the numbers printed in the paper cannot diverge.
         """
+        requested = {step.name for step in plan.steps}
+        if not requested:
+            raise ValueError("MissionPlan must contain at least one step")
+        unknown = sorted(requested - set(_CONCEPT_STEPS) - {_VERIFY_STEP})
+        if unknown:
+            raise ValueError(f"unknown mission steps: {', '.join(unknown)}")
+        missing = [name for name in _CONCEPT_STEPS if name not in requested]
+        if missing:
+            raise ValueError(f"MissionPlan is missing required steps: {', '.join(missing)}")
+
         concept_results = run_all_concepts(self._config, seed=_MISSION_SEED)
         replaced = concept_results.identity_replaced
         genuine = concept_results.identity_genuine
@@ -148,9 +172,11 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
         structure = concept_results.structure
         pass_plan = concept_results.mirror
 
+        executed = _CONCEPT_STEPS + ((_VERIFY_STEP,) if _VERIFY_STEP in requested else ())
+
         results: dict[str, Any] = {
-            "steps_completed": len(plan.steps),
-            "outputs": tuple(step.name for step in plan.steps),
+            "steps_completed": len(executed),
+            "outputs": executed,
             "identity": {
                 "replacement_detected": replaced.replaced,
                 "genuine_cleared": not genuine.replaced,
@@ -210,6 +236,7 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
             and results["sequence"]["genuine_matched"]
             and results["ice_ops"]["rotation_feasible"]
             and results["hypothermia"]["feasible"]
+            and results["ice_structure"]["structurally_safe"]
             and results["orbital_mirror"]["feasible_seconds"] > 0.0
         )
         return MissionOutcome(

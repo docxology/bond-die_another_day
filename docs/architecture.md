@@ -133,7 +133,7 @@ else. Its public shape is consumed by other packages and must not change:
 | `brief()` | Returns a `MissionBrief`: three objectives, the `icarus-suite` software asset (concept list, seed, version), and a determinism constraint. |
 | `recon(request)` | Returns a `ReconReport` of six findings surveying goal, concepts, models, assets, constraints, and gadgets. |
 | `plan(brief)` | Returns a `MissionPlan` of seven `Step`s — one per concept plus a compile step. |
-| `execute(plan)` | Calls `run_all_concepts`, packs the six model outputs into `MissionOutcome.results`, and sets `success` from the conjunction of the concept verdicts. Provenance carries the package version, seed 7, and `wall_time_s = 0.0`. |
+| `execute(plan)` | Validates `plan` against the canonical six concept steps (plus optional `verify`; an empty, unknown, or incomplete plan raises `ValueError`), calls `run_all_concepts`, packs the six model outputs into `MissionOutcome.results`, and sets `success` from the conjunction of all six concept verdicts — including `ice_structure.structurally_safe`. `steps_completed` and `outputs` name the steps actually executed. Provenance carries the package version, seed 7, and `wall_time_s = 0.0`. |
 | `debrief(outcome)` | Returns a `Debrief` with six lessons rendered from the measured results. |
 | `ICARUS_GADGETS` | A module-level `GadgetRegistry` mapping the film slug to its six concept callables. |
 
