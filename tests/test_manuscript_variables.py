@@ -20,6 +20,8 @@ def test_load_default_config() -> None:
     assert isinstance(config, dict)
     assert config["paper"]["title"].startswith("Die Another Day")
     assert "concepts" in config
+    assert (ROOT / "src" / "die_another_day" / "data" / "config.yaml").is_file()
+    assert not (ROOT / "docs" / "manuscript" / "config.yaml").exists()
 
 
 def test_load_missing_config_raises() -> None:

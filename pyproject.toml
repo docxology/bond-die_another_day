@@ -16,14 +16,18 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0.0",
-    "scipy>=1.10.0",
+    "scipy>=1.13.0",
     "matplotlib>=3.7.0",
     "pyyaml>=6.0",
-    "bond-api",
 ]
 
-[tool.uv.sources]
-bond-api = { path = "vendor/bond-api" }
+[tool.setuptools.packages.find]
+# The runtime distribution bundles both the film package and the vendored
+# BOND-API contract so an installed wheel runs without the source checkout.
+where = ["src", "vendor/bond-api/src"]
+
+[tool.setuptools.package-data]
+die_another_day = ["data/*.yaml"]
 
 [project.optional-dependencies]
 dev = [

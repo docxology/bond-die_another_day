@@ -26,6 +26,6 @@ flux of {{MIRROR_BEST_FLUX_W_M2}} W/m^2.
 
 All results are deterministic: fixed seed, no wall-clock in persisted
 artifacts, and every metric in this manuscript is injected from the code —
-configured inputs from `manuscript/config.yaml`, measured outputs from the same
+configured inputs from `src/die_another_day/data/config.yaml`, measured outputs from the same
 concept runner the mission provider itself executes — rather than being
 hand-authored.

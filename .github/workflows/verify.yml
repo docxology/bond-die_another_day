@@ -9,6 +9,18 @@ permissions:
   contents: read
 
 jobs:
+  lockfile:
+    name: lockfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.11"
+      - name: Check uv.lock before any dependency synchronization
+        run: uv lock --check
+
   verify:
     name: verify (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
@@ -23,24 +35,22 @@ jobs:
           version: "0.14.0"
           python-version: ${{ matrix.python-version }}
       - name: Sync dependencies
-        run: uv sync --extra dev
-      - name: Check lockfile
-        run: uv lock --check
+        run: uv sync --locked --extra dev
       - name: Tests with coverage floor
-        run: uv run pytest tests/ --cov=src --cov-fail-under=90
+        run: uv run --no-sync pytest tests/ --cov=src --cov-fail-under=90
       - name: Lint
-        run: uv run ruff check src/ scripts/ tests/
+        run: uv run --no-sync ruff check src/ scripts/ tests/
       - name: Format check
-        run: uv run ruff format --check src/ scripts/ tests/
+        run: uv run --no-sync ruff format --check src/ scripts/ tests/
       - name: Type check
-        run: uv run mypy src/ scripts/
+        run: uv run --no-sync mypy src/ scripts/
       - name: Hydrate manuscript tokens
-        run: uv run python scripts/z_generate_manuscript_variables.py
+        run: uv run --no-sync python scripts/z_generate_manuscript_variables.py
       - name: Run mission end to end
-        run: uv run python scripts/run_mission.py
+        run: uv run --no-sync python scripts/run_mission.py
 
-  numpy-floor:
-    name: numpy floor (2.0.0)
+  minimum-stack:
+    name: minimum stack (numpy 2.0.0, scipy 1.13.0)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -49,10 +59,60 @@ jobs:
           version: "0.14.0"
           python-version: "3.11"
       - name: Sync dependencies
-        run: uv sync --extra dev
-      - name: Exercise the minimum declared NumPy
+        run: uv sync --locked --extra dev
+      - name: Pin the minimum declared NumPy and SciPy floors
+        run: uv pip install "numpy==2.0.0" "scipy==1.13.0"
+      - name: Exercise the minimum declared stack
         run: |
-          uv pip install "numpy==2.0.0"
-          uv run --no-sync python -c "import numpy; assert numpy.__version__ == '2.0.0', numpy.__version__"
+          uv run --no-sync python -c "import numpy, scipy; assert numpy.__version__ == '2.0.0', numpy.__version__; assert scipy.__version__ == '1.13.0', scipy.__version__"
       - name: Tests with coverage floor
         run: uv run --no-sync pytest tests/ --cov=src --cov-fail-under=90
+
+  built-distribution:
+    name: built distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.11"
+      - name: Build wheel and sdist
+        run: uv build
+      - name: Verify artifacts carry the runtime config and vendored protocol
+        run: |
+          python3 - <<'PY'
+          import glob
+          import tarfile
+          import zipfile
+
+          wheel_path = glob.glob("dist/*.whl")[0]
+          sdist_path = glob.glob("dist/*.tar.gz")[0]
+          with zipfile.ZipFile(wheel_path) as archive:
+              wheel_names = set(archive.namelist())
+          assert "die_another_day/data/config.yaml" in wheel_names
+          assert "bond_api/protocol.py" in wheel_names
+          with tarfile.open(sdist_path) as archive:
+              sdist_names = archive.getnames()
+          assert any(name.endswith("die_another_day/data/config.yaml") for name in sdist_names)
+          assert any(name.endswith("bond_api/protocol.py") for name in sdist_names)
+          print("built artifacts include runtime config and bond_api")
+          PY
+      - name: Install the wheel into a clean environment
+        run: |
+          uv venv /tmp/icarus-wheel-env --python 3.11
+          uv pip install --python /tmp/icarus-wheel-env/bin/python dist/*.whl
+      - name: Run the installed provider outside the checkout
+        run: |
+          cd /tmp
+          /tmp/icarus-wheel-env/bin/python - <<'PY'
+          from die_another_day.mission import MissionProvider
+
+          provider = MissionProvider()
+          brief = provider.brief()
+          plan = provider.plan(brief)
+          outcome = provider.execute(plan)
+          assert outcome.results["orbital_mirror"]["feasible_seconds"] > 0.0
+          assert outcome.results["steps_completed"] == 7
+          print(f"installed provider executed {outcome.results['steps_completed']} steps")
+          PY

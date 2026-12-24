@@ -1,7 +1,7 @@
 """Single deterministic runner for all six ICARUS concepts.
 
 ICARUS / *Die Another Day* (2002). This module is the one place that turns the
-``concepts:`` block of ``docs/manuscript/config.yaml`` into concrete model outputs.
+``concepts:`` block of ``src/die_another_day/data/config.yaml`` into concrete model outputs.
 Both consumers use it, so they can never disagree:
 
 * :mod:`die_another_day.mission` — the frozen ``MissionProvider`` adapter,
@@ -164,7 +164,7 @@ def run_all_concepts(config: Mapping[str, Any], *, seed: int = MISSION_SEED) -> 
     """Run all six ICARUS concept models against a manuscript config.
 
     Args:
-        config: Parsed ``docs/manuscript/config.yaml`` mapping (its ``concepts:``
+        config: Parsed ``src/die_another_day/data/config.yaml`` mapping (its ``concepts:``
             block supplies every physical parameter).
         seed: Deterministic seed for all synthetic populations.
 

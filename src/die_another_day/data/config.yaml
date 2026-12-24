@@ -1,7 +1,8 @@
-# die_another_day — ICARUS (Die Another Day, 2002) manuscript configuration
+# die_another_day — ICARUS (Die Another Day, 2002) runtime configuration
 # This file is the meta-artifact linking manuscript prose to the execution layer.
-# It is loaded by `src/die_another_day/manuscript_variables.py::load_manuscript_config`
-# and hydrated into `{{TOKEN}}`s by `scripts/z_generate_manuscript_variables.py`.
+# It ships as package data and is loaded through importlib.resources by
+# `src/die_another_day/manuscript_variables.py::load_manuscript_config` and
+# hydrated into `{{TOKEN}}`s by `scripts/z_generate_manuscript_variables.py`.
 
 paper:
   # RASP Standard: Title must be descriptive and objective

@@ -18,7 +18,7 @@ tokens are hydrated from code, never typed by hand.
 | `07_scope_and_related_work.md` | Scope, prior work, and per-model limitations. |
 | `99_references.md` | Human-readable reference list mirroring `references.bib`. |
 | `preamble.md` | LaTeX preamble fragment for PDF rendering. |
-| `config.yaml` | Paper metadata **and** the `concepts:` parameter block the code reads. |
+| `config.yaml` | Paper metadata **and** the `concepts:` parameter block the code reads. Lives at `src/die_another_day/data/config.yaml` as packaged runtime data. |
 | `references.bib` | Machine-readable bibliography (real, checkable sources only). |
 | `SYNTAX.md` | The token and figure-reference conventions used in these sections. |
 | `AGENTS.md` | Rules for agents editing this directory. |

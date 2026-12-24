@@ -7,7 +7,7 @@ import pytest
 
 from die_another_day import orbital_mirror as om
 
-# Config-matched orbital elements (see manuscript/config.yaml).
+# Config-matched orbital elements (see src/die_another_day/data/config.yaml).
 SMA = 7200e3
 LAT = 60.0
 LON = 15.0
@@ -136,10 +136,72 @@ def test_plan_pass_feasible_window() -> None:
         dt_s=60.0,
     )
     assert plan.feasible_seconds > 0.0
+    assert plan.feasible_seconds <= 3000.0
     assert plan.n_feasible > 0
     assert plan.best_index is not None
     assert plan.best_flux_w_m2 > 0.0
     assert len(plan.points) == 51
+
+
+def _feasible_pass_start(shift_s: float) -> tuple[float, float]:
+    """Orbital epoch and mean anomaly at ``shift_s`` into the verified pass."""
+    orbital_period_s = 2.0 * np.pi * np.sqrt(SMA**3 / om.MU_EARTH)
+    mean_anomaly_deg = (MA + 360.0 * shift_s / orbital_period_s) % 360.0
+    return JD + shift_s / 86400.0, mean_anomaly_deg
+
+
+def test_plan_pass_all_feasible_reports_exact_duration() -> None:
+    """An all-feasible window cannot report more seconds than were requested."""
+    jd_start, mean_anomaly_deg = _feasible_pass_start(1740.0)
+    plan = om.plan_pass(
+        semi_major_axis_m=SMA,
+        inclination_deg=65.0,
+        raan_deg=RAAN,
+        mean_anomaly_deg=mean_anomaly_deg,
+        target_lat_deg=LAT,
+        target_lon_deg=LON,
+        jd_start=jd_start,
+        duration_s=180.0,
+        dt_s=60.0,
+    )
+    assert [point.feasible for point in plan.points] == [True, True, True, True]
+    assert plan.feasible_seconds == pytest.approx(180.0)
+    assert plan.feasible_seconds <= 180.0
+
+
+def test_plan_pass_counts_trailing_partial_interval() -> None:
+    """A duration that is not a multiple of ``dt_s`` still partitions exactly."""
+    jd_start, mean_anomaly_deg = _feasible_pass_start(1740.0)
+    plan = om.plan_pass(
+        semi_major_axis_m=SMA,
+        inclination_deg=65.0,
+        raan_deg=RAAN,
+        mean_anomaly_deg=mean_anomaly_deg,
+        target_lat_deg=LAT,
+        target_lon_deg=LON,
+        jd_start=jd_start,
+        duration_s=150.0,
+        dt_s=60.0,
+    )
+    assert [point.feasible for point in plan.points] == [True, True, True]
+    assert plan.feasible_seconds == pytest.approx(150.0)
+
+    # Starting at the far edge of the feasible window, the final sample is
+    # infeasible, so its trailing 30 s interval cannot be counted.
+    jd_start, mean_anomaly_deg = _feasible_pass_start(1860.0)
+    plan = om.plan_pass(
+        semi_major_axis_m=SMA,
+        inclination_deg=65.0,
+        raan_deg=RAAN,
+        mean_anomaly_deg=mean_anomaly_deg,
+        target_lat_deg=LAT,
+        target_lon_deg=LON,
+        jd_start=jd_start,
+        duration_s=150.0,
+        dt_s=60.0,
+    )
+    assert [point.feasible for point in plan.points] == [True, True, False]
+    assert plan.feasible_seconds == pytest.approx(120.0)
 
 
 def test_plan_pass_validation() -> None:

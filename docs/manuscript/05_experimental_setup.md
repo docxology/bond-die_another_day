@@ -1,6 +1,6 @@
 # Experimental Setup
 
-All mission parameters are declared once in `manuscript/config.yaml` under the
+All mission parameters are declared once in `src/die_another_day/data/config.yaml` under the
 `concepts:` block and consumed by the code via
 `src/die_another_day/mission_results.py`. They are reproduced here as mission
 tokens so the manuscript cannot drift from the configuration. Package identity:
@@ -12,7 +12,7 @@ configuration key: `config.yaml` carries no seed of its own, so no consumer can
 be reading a different one from the run this paper reports.
 
 The list below is complete by construction rather than by inspection. Every
-`concepts.<section>.<key>` in `manuscript/config.yaml` is registered in
+`concepts.<section>.<key>` in `src/die_another_day/data/config.yaml` is registered in
 `manuscript_variables.CONFIG_INPUT_TOKENS`, and
 `test_every_configured_input_is_registered_and_cited` fails if the registry and
 the file disagree, or if a registered token is not cited in this section.
@@ -83,7 +83,7 @@ geometry, stated here rather than buried in a default.
 
 - Python: {{PYTHON_VERSION}}
 - Concept modules ({{NUM_CONCEPTS}}): {{CONCEPT_MODULES}}
-- Package version: {{MISSION_VERSION}} (`manuscript/config.yaml`, `paper.version`)
+- Package version: {{MISSION_VERSION}} (`src/die_another_day/data/config.yaml`, `paper.version`)
 
 There is deliberately no generation timestamp in this list. An earlier draft
 hydrated one from the wall clock, which made every regeneration of the
@@ -93,7 +93,7 @@ property that replaced it, and a test enforces it.
 ## What is configured versus what is measured
 
 The lists above are *inputs*: every one is a literal in
-`manuscript/config.yaml`. Everything in §03 is an *output*: it comes from
+`src/die_another_day/data/config.yaml`. Everything in §03 is an *output*: it comes from
 running the models on these inputs. The two families are formatted by different
 code paths (`generate_variables` for inputs, `measured_variables` for outputs)
 and a test asserts that each measured token equals the value the concept runner

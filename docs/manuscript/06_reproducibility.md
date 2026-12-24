@@ -6,7 +6,7 @@ The package is deterministic by construction:
   reference genome) is drawn with seed {{MISSION_SEED}}, so the mission outcome
   is reproducible across runs
   (`src/die_another_day/mission_results.py`). The seed is a single module
-  constant; `manuscript/config.yaml` deliberately carries no seed key, and a
+  constant; `src/die_another_day/data/config.yaml` deliberately carries no seed key, and a
   test fails if one reappears, so no consumer can quietly run a different one.
   A test re-runs the concept runner
   and compares the whole `ConceptResults` record; a second test changes the

@@ -40,7 +40,8 @@ enforce most of them and will fail the suite.
 
 ## Editing `config.yaml`
 
-`config.yaml` is a live input, not documentation. Changing a value under
+The live configuration is `src/die_another_day/data/config.yaml` (packaged
+runtime data). It is a live input, not documentation. Changing a value under
 `concepts:` changes what the mission computes, what the figures show, and what
 this paper reports. After any edit:
 
