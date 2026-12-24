@@ -12,8 +12,9 @@ upstream, so the edit belongs upstream and is re-copied with ``--refresh``.
     scripts/vendor.py --refresh --from <upstream checkout> [--sha <commit>]
     scripts/vendor.py --refresh            # re-seal the checker hash; refuses on drift
 
-Only recorded paths are copied and checked. Artefacts the build writes into the
-copy (``build/``, ``*.egg-info/``) are outside the recorded set and git-ignored.
+Only recorded paths are copied and checked. Artefacts the build or interpreter
+writes into the copy (``build/``, ``*.egg-info/``, ``__pycache__/``) are outside
+the recorded set and git-ignored.
 """
 
 from __future__ import annotations
@@ -117,7 +118,11 @@ class Manifest:
         tree = self.directory / self.module_path
         if not tree.is_dir():
             raise SystemExit(f"{tree} does not exist; the copy is incomplete")
-        found = [path for path in tree.rglob("*") if path.is_file()]
+        found = [
+            path
+            for path in tree.rglob("*")
+            if path.is_file() and "__pycache__" not in path.relative_to(tree).parts and path.suffix != ".pyc"
+        ]
         return sorted(str(path.relative_to(self.directory)) for path in found)
 
     def note_text(self) -> str:

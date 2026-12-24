@@ -50,7 +50,7 @@ Three support modules complete `src/`:
 
 | Module | Role |
 | --- | --- |
-| `mission_results.py` | The single deterministic runner. Reads `docs/manuscript/config.yaml`, executes all six models once under seed 7, returns a frozen `ConceptResults` — including the positive and negative controls for both identity models. |
+| `mission_results.py` | The single deterministic runner. Reads `src/die_another_day/data/config.yaml`, executes all six models once under seed 7, returns a frozen `ConceptResults` — including the positive and negative controls for both identity models. |
 | `manuscript_variables.py` | Turns config into input tokens and the runner's record into measured tokens, then substitutes them into the manuscript (strict: an unresolved token fails the run). |
 | `figures/plots.py` | Four byte-reproducible matplotlib figures: orbital pass profile, identity trait drift, immersion curve, DNA mismatch map. |
 

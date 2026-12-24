@@ -135,7 +135,7 @@ angular radius at range.
 ## Execution and control structure
 
 The six models are not invoked ad hoc. `mission_results.run_all_concepts` reads
-the `concepts:` block of `manuscript/config.yaml`, runs every model once under
+the `concepts:` block of `src/die_another_day/data/config.yaml`, runs every model once under
 seed {{MISSION_SEED}}, and returns a frozen `ConceptResults` record. Two
 consumers read that record and only that record: `mission.py`, which serialises
 it into the frozen BOND-API `MissionOutcome`, and `manuscript_variables.py`,

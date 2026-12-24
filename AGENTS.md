@@ -92,6 +92,6 @@ disabled rather than changing the package.
   token from `datetime.now()` once broke this rule undetected for several
   commits.
 - Manuscript metrics are injected tokens. Never hand-author a number in results
-  prose — see [`manuscript/AGENTS.md`](manuscript/AGENTS.md).
+  prose — see [`docs/manuscript/AGENTS.md`](docs/manuscript/AGENTS.md).
 - Nothing may be green by construction: a new assertion needs an input that
   would make it fail, and a new metric needs a case where it is non-trivial.

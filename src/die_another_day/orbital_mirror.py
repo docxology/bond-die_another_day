@@ -86,7 +86,14 @@ class PassPoint:
 
 @dataclass(frozen=True)
 class PassPlan:
-    """Aggregated analysis of a mirror pass over a ground target."""
+    """Aggregated analysis of a mirror pass over a ground target.
+
+    ``feasible_seconds`` follows the left-endpoint sample convention: each
+    feasible sample owns the interval up to the next sample (``dt_s``), and the
+    final sample owns the remaining tail of the requested window. The intervals
+    partition ``[0, duration_s]`` exactly, so the total never exceeds the
+    requested duration.
+    """
 
     points: tuple[PassPoint, ...]
     dt_s: float
@@ -279,7 +286,15 @@ def plan_pass(
     dt_s: float = 30.0,
     **point_kwargs: float,
 ) -> PassPlan:
-    """Time-march an orbital mirror pass over a target and aggregate windows."""
+    """Time-march an orbital mirror pass over a target and aggregate windows.
+
+    Samples run at ``0, dt_s, ..., n_steps * dt_s``. A feasible sample owns the
+    interval from its own timestamp to the next sample's timestamp; the final
+    sample owns any remaining tail up to ``duration_s``. This left-endpoint
+    convention partitions the requested window exactly, so
+    ``feasible_seconds <= duration_s`` and an all-feasible pass reports exactly
+    ``duration_s`` even when ``duration_s`` is not a multiple of ``dt_s``.
+    """
     if duration_s <= 0.0 or dt_s <= 0.0:
         raise ValueError("duration_s and dt_s must be positive")
     n_steps = int(duration_s / dt_s) + 1
@@ -308,7 +323,14 @@ def plan_pass(
                 target_flux_w_m2=pt.target_flux_w_m2,
             )
         )
-    feasible_seconds = float(dt_s * sum(1 for p in points if p.feasible))
+    feasible_seconds = 0.0
+    for index, point in enumerate(points):
+        if not point.feasible:
+            continue
+        if index + 1 < len(points):
+            feasible_seconds += points[index + 1].time_s - point.time_s
+        else:
+            feasible_seconds += max(0.0, duration_s - point.time_s)
     n_feasible = sum(1 for p in points if p.feasible)
     best_index: int | None = None
     best_flux = 0.0

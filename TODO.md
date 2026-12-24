@@ -127,7 +127,7 @@ Accepted scope, recorded so nobody re-opens them as findings.
    earlier claim that the timeline matched the literature is gone from both the
    docstring and §07. The gap is quantified in three places
    (`src/die_another_day/hypothermia.py:54-66`,
-   `manuscript/07_scope_and_related_work.md` Limitations,
+   `docs/manuscript/07_scope_and_related_work.md` Limitations,
    `tests/test_hypothermia.py:176-186`) and two tests pin it, so it cannot go
    stale. Recalibrating is E6, not a bug fix.
 
@@ -147,7 +147,7 @@ Accepted scope, recorded so nobody re-opens them as findings.
 5. **Three §03 tokens are structurally determined by config, by design.**
    `SEQ_GENUINE_HAMMING`, `SEQ_LONGEST_BLOCK`, and `ID_REPLACED_SHIFT_SIGMA` are
    generator/construction checks rather than free measurements.
-   `manuscript/05_experimental_setup.md:96-113` names all three. This is
+   `docs/manuscript/05_experimental_setup.md:96-113` names all three. This is
    disclosure, not a defect.
 
 6. **Beam spread is a lumped model.** Diffraction, figure error, and atmospheric

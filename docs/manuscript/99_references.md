@@ -1,6 +1,6 @@
 # References
 
-The full BibTeX source lives in `manuscript/references.bib`. Key works behind
+The full BibTeX source lives in `docs/manuscript/references.bib`. Key works behind
 the mission models:
 
 1. P. C. Mahalanobis, "On the generalized distance in statistics,"
