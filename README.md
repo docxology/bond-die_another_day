@@ -136,3 +136,7 @@ failure; re-run it with the sandbox disabled.
 
 Published to `origin` (`github.com/docxology/bond-die_another_day`, default
 branch `main`); never force-push or rewrite published history.
+
+## Repository standard
+
+Released under the project [LICENSE](LICENSE); see [docs/repository-standard.md](docs/repository-standard.md).
