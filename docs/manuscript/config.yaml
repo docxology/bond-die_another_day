@@ -1,0 +1,19 @@
+paper:
+  title: "Die Another Day — ICARUS"
+  version: "0.1.0"
+authors:
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+    affiliation: "Active Inference Institute"
+keywords:
+  - bond
+  - simulation
+  - reproducible research
+publication:
+  repository_url: "https://github.com/docxology/bond-die_another_day"
+  visibility: "public"
+files:
+  - "02_methods.md"
+  - "04_discussion.md"
+  - "07_scope_and_related_work.md"
+  - "99_references.md"
