@@ -8,8 +8,8 @@ paper:
   # RASP Standard: Title must be descriptive and objective
   title: "Die Another Day: ICARUS — Special-Agent Mission Software"
   subtitle: "Six deterministic mission models: biometric and DNA identity-replacement screening, ice-palace thermal, immersion, and structural operations, and orbital-mirror targeting"
-  version: "0.1.0"
-  date: "2026-08-04"
+  version: "2026.12.29"
+  date: "2026-12-29"
 
 authors:
   - name: "Daniel Ari Friedman"

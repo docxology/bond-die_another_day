@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Cite this development snapshot by commit. The reference identifies the original software."
 title: "die_another_day: ICARUS — Special-Agent Mission Software"
 abstract: >-
   PROJECT BOND film package for Die Another Day (2002), mission codename ICARUS.
@@ -12,8 +12,19 @@ authors:
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
     affiliation: "Active Inference Institute"
-version: "0.1.0"
-date-released: "2026-08-04"
+version: "2026.12.29"
+references:
+  - type: software
+    title: "die_another_day: ICARUS — Special-Agent Mission Software"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+        orcid: "https://orcid.org/0000-0001-6232-9096"
+        affiliation: "Active Inference Institute"
+    repository-code: "https://github.com/docxology/bond-die_another_day"
+    commit: "efafa92d0a2149853ae9d075f558209f4648a444"
+    version: "0.1.0"
+    date-released: "2026-08-04"
 license: MIT
 keywords:
   - identity-replacement detection

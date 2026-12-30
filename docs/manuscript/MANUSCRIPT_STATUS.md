@@ -1,6 +1,6 @@
 # Manuscript Status — die_another_day (ICARUS)
 
-Repo type: PROJECT BOND film mission package (`die_another_day` 0.1.0 — a
+Repo type: PROJECT BOND film mission package (`die_another_day` 2026.12.29 — a
 deterministic mission-software package for *Die Another Day* (2002), mission
 codename **ICARUS**; Python).
 
