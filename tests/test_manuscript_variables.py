@@ -68,6 +68,18 @@ def test_generate_variables_bad_paper(tmp_path: Path) -> None:
         mv.generate_variables(config_path=cfg)
 
 
+def test_config_lists_the_documented_sections_in_hydration_order(tmp_path: Path) -> None:
+    """Publication tools and the strict renderer must see the same manuscript."""
+    source = ROOT / "docs" / "manuscript"
+    guide = (source / "README.md").read_text(encoding="utf-8")
+    documented = re.findall(r"^\| `([0-9]{2}_[^`]+\.md)` \|", guide, re.MULTILINE)
+    assert documented
+    config = yaml.safe_load((source / "config.yaml").read_text(encoding="utf-8"))
+    output, resolved = mv.resolve_manuscript_tree(mv.generate_variables(), output_dir=tmp_path)
+    assert config["files"] == documented == resolved
+    assert all((output / name).read_text(encoding="utf-8").strip() for name in resolved)
+
+
 def test_resolve_manuscript_tree(tmp_path: Path) -> None:
     ms = tmp_path / "ms"
     ms.mkdir()

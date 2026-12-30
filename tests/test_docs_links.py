@@ -60,3 +60,18 @@ def test_relative_markdown_links_resolve() -> None:
             if not (path.parent / target).resolve().exists():
                 broken.append(f"{path.relative_to(ROOT)}: {target}")
     assert broken == [], "broken relative Markdown links:\n" + "\n".join(broken)
+
+
+def test_api_index_covers_modules_scripts_and_provider() -> None:
+    """Keep the reference tied to real files and the public mission phases."""
+    index = ROOT / "docs" / "api" / "index.md"
+    reference = index.read_text(encoding="utf-8")
+    links = {(index.parent / target).resolve() for target in _relative_targets(reference)}
+    package = ROOT / "src" / "die_another_day"
+    modules = {p for p in package.rglob("*.py") if p.name != "__init__.py"}
+    scripts = {p for p in (ROOT / "scripts").glob("*.py") if p.name != "__init__.py"}
+    assert modules and scripts
+    assert (modules | scripts) <= links
+    assert "MissionProvider" in reference
+    for phase in ("brief", "recon", "plan", "execute", "debrief"):
+        assert f"`{phase}(" in reference, phase
