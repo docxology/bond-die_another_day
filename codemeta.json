@@ -4,7 +4,7 @@
   "identifier": "die_another_day",
   "name": "die_another_day: ICARUS — Special-Agent Mission Software",
   "description": "PROJECT BOND film package for Die Another Day (2002), mission codename ICARUS. Six pure deterministic domain concepts — biometric identity-replacement detection, DNA sequence identity verification, ice-palace thermal operations, cold-water immersion risk, ice-structure integrity, and orbital-mirror targeting — exposed through a frozen BOND-API MissionProvider.",
-  "version": "0.1.0",
+  "version": "2026.12.29",
   "license": "https://spdx.org/licenses/MIT",
   "author": [
     {

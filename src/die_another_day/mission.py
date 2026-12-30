@@ -50,7 +50,7 @@ from die_another_day.mission_results import run_all_concepts
 __all__ = ["MissionProvider"]
 
 #: Package version stamped into provenance (kept in step with ``pyproject.toml``).
-_PACKAGE_VERSION = "0.1.0"
+_PACKAGE_VERSION = "2026.12.29"
 _FILM = "die_another_day"
 _CODENAME = "ICARUS"
 

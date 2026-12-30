@@ -40,7 +40,7 @@ from .identity_detection import DriftVerdict, estimate_profile
 from .orbital_mirror import PassPlan, plan_pass
 from .sequence_identity import SequenceVerdict, verify_identity
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 
 #: Manuscript identity and mission codename (single source of truth).
 IDENTITY = "die_another_day"

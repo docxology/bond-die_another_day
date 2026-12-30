@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "die_another_day"
-version = "0.1.0"
+version = "2026.12.29"
 license = {text = "MIT"}
 description = "ICARUS — special-agent mission software: biometric identity-replacement detection, ice-palace thermal operations, and orbital-mirror targeting."
 authors = [
